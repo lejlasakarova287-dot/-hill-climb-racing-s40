@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+MIDlet-Name: ZIL Climb Racing
+MIDlet-Version: 1.0.0
+MIDlet-Vendor: CustomPort
+MIDlet-1: ZIL Climb Racing, , ZilClimbMidlet
+MicroEdition-Profile: MIDP-2.0
+MicroEdition-Configuration: CLDC-1.1
+Nokia-MIDlet-On-Screen-Keypad: no
+Nokia-MIDlet-Original-Display-Size: 240,320
+
