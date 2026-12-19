@@ -3,12 +3,9 @@ import javax.microedition.rms.*;
 
 public class GarageMenu {
     public int coins = 300, carIdx = 0, mapIdx = 0, sel = 0;
-    public boolean[] carUnl = {true, false, false, false};
-    public boolean[] mapUnl = {true, false, false};
-    public int[] carPr = {0, 500, 1500, 4000};
-    public int[] mapPr = {0, 800, 2000};
-    public String[] carNm = {"ZAZ-968", "UAZ-469", "ZIL-130", "KAMAZ-4310"};
-    public String[] mapNm = {"DEREVNYA", "PUSTYNYA", "LUNA"};
+    public boolean[] carUnl = {true, false, false, false}, mapUnl = {true, false, false};
+    public int[] carPr = {0, 500, 1500, 4000}, mapPr = {0, 800, 2000};
+    public String[] carNm = {"ZAZ-968", "UAZ-469", "ZIL-130", "KAMAZ-4310"}, mapNm = {"DEREVNYA", "PUSTYNYA", "LUNA"};
     public int[][] upg = new int[4][4];
 
     public GarageMenu() { load(); }
@@ -45,27 +42,20 @@ public class GarageMenu {
     }
 
     public boolean act(int d) {
-        if (sel == 0) {
-            if (d != 0) carIdx = (carIdx + d + 4) % 4;
-            else if (!carUnl[carIdx] && coins >= carPr[carIdx]) { coins -= carPr[carIdx]; carUnl[carIdx] = true; save(); }
-        } else if (sel == 1) {
-            if (d != 0) mapIdx = (mapIdx + d + 3) % 3;
-            else if (!mapUnl[mapIdx] && coins >= mapPr[mapIdx]) { coins -= mapPr[mapIdx]; mapUnl[mapIdx] = true; save(); }
-        } else if (sel >= 2 && sel <= 5 && d == 0) {
-            int u = sel - 2, c = (upg[carIdx][u] + 1) * 150;
-            if (carUnl[carIdx] && upg[carIdx][u] < 5 && coins >= c) { coins -= c; upg[carIdx][u]++; save(); }
-        } else if (sel == 6 && d == 0 && carUnl[carIdx] && mapUnl[mapIdx]) return true;
+        if (sel == 0) { if (d != 0) carIdx = (carIdx + d + 4) % 4; else if (!carUnl[carIdx] && coins >= carPr[carIdx]) { coins -= carPr[carIdx]; carUnl[carIdx] = true; save(); } }
+        else if (sel == 1) { if (d != 0) mapIdx = (mapIdx + d + 3) % 3; else if (!mapUnl[mapIdx] && coins >= mapPr[mapIdx]) { coins -= mapPr[mapIdx]; mapUnl[mapIdx] = true; save(); } }
+        else if (sel >= 2 && sel <= 5 && d == 0) { int u = sel - 2, c = (upg[carIdx][u] + 1) * 150; if (carUnl[carIdx] && upg[carIdx][u] < 5 && coins >= c) { coins -= c; upg[carIdx][u]++; save(); } }
+        else if (sel == 6 && d == 0 && carUnl[carIdx] && mapUnl[mapIdx]) return true;
         return false;
     }
 
-    public void paint(Graphics g, int W, int H, GameCanvasZil game) {
+    public void paint(Graphics g, int W, int H) {
         g.setColor(0x1B263B); g.fillRect(0, 0, W, H);
         g.setColor(0xFFCC00); g.drawString("ZIL CLIMB GARAGE", W / 2, 8, 17);
         g.setColor(0x44FF88); g.drawString("BANK: $" + coins, W / 2, 24, 17);
         g.setColor(0x2B3A55); g.fillRoundRect(16, 42, W - 32, 62, 8, 8);
-        game.drawVehicle(g, W / 2, 82, 0, carIdx);
-        g.setColor(0xFFFFFF);
-        g.drawString("< " + carNm[carIdx] + (carUnl[carIdx] ? " >" : " ($" + carPr[carIdx] + ") >"), W / 2, 46, 17);
+        VehicleDraw.draw(g, W / 2, 82, 0, carIdx);
+        g.setColor(0xFFFFFF); g.drawString("< " + carNm[carIdx] + (carUnl[carIdx] ? " >" : " ($" + carPr[carIdx] + ") >"), W / 2, 46, 17);
         String[] lb = {
             "CAR: " + (carUnl[carIdx] ? "SELECTED" : "BUY $" + carPr[carIdx]),
             "MAP: < " + mapNm[mapIdx] + (mapUnl[mapIdx] ? " >" : " $" + mapPr[mapIdx] + " >"),
